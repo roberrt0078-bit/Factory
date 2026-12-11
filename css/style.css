@@ -990,7 +990,16 @@ img {
   display: block;
   min-height: 255px;
   overflow: hidden;
+  border: 1px solid #d2d4cd;
   background: #dce0da;
+}
+
+.map-panel iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(.72) contrast(.96);
 }
 
 .map-lines {
@@ -1003,10 +1012,7 @@ img {
 
 .map-panel::before,
 .map-panel::after {
-  position: absolute;
-  content: "";
-  background: rgba(174, 184, 171, .72);
-  border-radius: 50%;
+  display: none;
 }
 
 .map-panel::before {
@@ -1072,6 +1078,41 @@ img {
 .map-label>span {
   color: #737d7b;
   font-size: 9px;
+}
+
+.map-directions {
+  position: absolute;
+  z-index: 3;
+  right: 17px;
+  bottom: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(197, 163, 109, .85);
+  color: var(--paper);
+  background: rgba(17, 24, 29, .94);
+  font-size: 10px;
+  font-weight: 600;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.map-directions span {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.map-directions:hover,
+.map-directions:focus-visible {
+  color: var(--ink);
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+
+.map-directions:hover span,
+.map-directions:focus-visible span {
+  color: var(--ink);
 }
 
 .site-footer {
@@ -1558,6 +1599,17 @@ img {
     grid-column: 1;
     grid-row: auto;
     min-height: 220px;
+  }
+
+  .map-label {
+    top: 10px;
+    bottom: auto;
+    left: 10px;
+  }
+
+  .map-directions {
+    right: 10px;
+    bottom: 10px;
   }
 }
 
